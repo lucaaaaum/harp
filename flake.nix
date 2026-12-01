@@ -27,13 +27,9 @@
         ];
       in
       {
-        packages.api = pkgs.callPackage ./nix/packages/api/default.nix { src = self; };
         devShells.default = pkgs.mkShell {
           buildInputs = shellPackages;
         };
       }
-    )
-    // {
-      nixosModules.api = import ./nix/modules/api.nix self;
-    };
+    );
 }
