@@ -23,6 +23,7 @@
           gopls
           gotools
           go-tools
+          dotnet-sdk
         ];
       in
       {
