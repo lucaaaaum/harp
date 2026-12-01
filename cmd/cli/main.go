@@ -1,7 +1,22 @@
 package main
 
-import "fmt"
+import (
+	"context"
+
+	"charm.land/fang/v2"
+	"github.com/spf13/cobra"
+)
 
 func main() {
-	fmt.Println("Hello, World!")
+	cmd := &cobra.Command{
+		Use:   "harp",
+		Short: "harp, the csharp improver",
+	}
+	if err := fang.Execute(context.Background(), cmd); err != nil {
+		panic(err)
+	}
+}
+
+type Solution struct {
+	version string
 }
