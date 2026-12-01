@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"charm.land/fang/v2"
+	"charm.land/log/v2"
 	"github.com/spf13/cobra"
 )
 
