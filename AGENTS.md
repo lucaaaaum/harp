@@ -47,6 +47,10 @@ Very early: the only code is `cmd/cli/main.go`, a cobra root command (`harp`) ru
 
 The Go side follows the same philosophy harp brings to C#: one module (`harp`, see `go.mod`) at the root and Go packages as directories.
 
+## Code comments
+
+Don't write code comments. Allowed only in rare cases, when the repository itself (code, names, tests, commit history, this file) cannot explain **why** something is done a certain way. Never write a comment describing **how** or **what** the code does: that is an anti-pattern. Make the code say it through naming and structure instead. This applies to Go, C# examples/fixtures and any other code in the repo.
+
 ## Development environment
 
 - Tooling comes from the Nix flake (`flake.nix`): Go 1.27, gopls, gotools, staticcheck (`go-tools`), and a `dotnet-sdk` for testing harp against real .NET builds. Enter with `nix develop` (or direnv, which picks up `.envrc`).
