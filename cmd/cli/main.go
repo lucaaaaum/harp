@@ -54,7 +54,7 @@ func build(configPath string) error {
 }
 
 func main() {
-	buildCmd.Flags().StringP(ConfigFlag, ConfigFlagShort, "", "Path to the harp config file")
+	buildCmd.Flags().StringP(ConfigFlag, ConfigFlagShort, "harp.yaml", "Path to the harp config file")
 	rootCmd.AddCommand(buildCmd)
 
 	if err := fang.Execute(context.Background(), rootCmd); err != nil {
