@@ -17,36 +17,36 @@ var rootCmd = &cobra.Command{
 }
 
 const (
-	SolutionFlag      = "solution"
-	SolutionFlagShort = "s"
+	ConfigFlag      = "config"
+	ConfigFlagShort = "c"
 )
 
 var buildCmd = &cobra.Command{
 	Use:   "build",
-	Short: "build the solution",
+	Short: "build the project",
 	RunE: func(cmd *cobra.Command, args []string) error {
-		path, err := cmd.Flags().GetString(SolutionFlag)
+		path, err := cmd.Flags().GetString(ConfigFlag)
 		if err != nil {
-			return fmt.Errorf("failed to get solution flag: %w", err)
+			return fmt.Errorf("failed to get config flag: %w", err)
 		}
 
 		return build(path)
 	},
 }
 
-func build(solutionPath string) error {
-	file, err := os.Open(solutionPath)
+func build(configPath string) error {
+	file, err := os.Open(configPath)
 	if err != nil {
-		return fmt.Errorf("failed to open solution file: %w", err)
+		return fmt.Errorf("failed to open config file: %w", err)
 	}
 	defer file.Close()
 
-	var solution Solution
-	if err := yaml.NewDecoder(file).Decode(&solution); err != nil {
-		return fmt.Errorf("failed to decode solution file: %w", err)
+	var config Config
+	if err := yaml.NewDecoder(file).Decode(&config); err != nil {
+		return fmt.Errorf("failed to decode config file: %w", err)
 	}
 
-	log.Infof("Building %s with .NET %s", solution.Name, solution.SdkVersion)
+	log.Infof("Building %s with .NET %s", config.Name, config.SdkVersion)
 
 	log.Infof("Build process completed successfully.")
 
@@ -54,7 +54,7 @@ func build(solutionPath string) error {
 }
 
 func main() {
-	buildCmd.Flags().StringP(SolutionFlag, SolutionFlagShort, "", "Path to the harp solution file")
+	buildCmd.Flags().StringP(ConfigFlag, ConfigFlagShort, "", "Path to the harp config file")
 	rootCmd.AddCommand(buildCmd)
 
 	if err := fang.Execute(context.Background(), rootCmd); err != nil {
@@ -62,7 +62,7 @@ func main() {
 	}
 }
 
-type Solution struct {
+type Config struct {
 	Name       string `yaml:"name"`
 	SdkVersion string `yaml:"sdk-version"`
 }
