@@ -58,7 +58,7 @@ func main() {
 	rootCmd.AddCommand(buildCmd)
 
 	if err := fang.Execute(context.Background(), rootCmd); err != nil {
-		panic(err)
+		os.Exit(1)
 	}
 }
 
